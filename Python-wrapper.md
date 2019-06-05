@@ -175,14 +175,18 @@ def get_current_derived_parameters(self, names):
 
 This exposes the parameter `Omega_de_in` from the background structure to the sampling framework, where it is now known as a derived parameter under the name `Omega_de_initial`.
 
-Of course, new functionality, if required in a Python notebook or your own likelihood, can be added to the class `Class`, as well, e.g. 
+You can also create a specific method to expose it, if required by your own pipeline. Simply add it to the `Class` class in `classy.pyx`, e.g. 
 
 ~~~ python
-def Omega_de_intial(self):
-    """
-    This method exposes the fraction of effective DE at the start of the integration (`Omega_de_initial`).
-    """
-    return self.ba.Omega_de_in 
+cdef class Class:
+
+    [...]
+
+    def Omega_de_intial(self):
+        """
+        Get fraction of effective DE at start of the integration (`Omega_de_initial`).
+        """
+        return self.ba.Omega_de_in 
 ~~~
 
 to query the value of `Omega_de_in` in a notebook.
