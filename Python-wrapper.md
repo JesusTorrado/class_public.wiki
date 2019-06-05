@@ -137,7 +137,7 @@ and we will then be able to access the value of the parameter via `pba->mymodel_
 
 This will not only work for reading from `.ini` files but also when calling CLASS from **MontePython** and **Cobaya**, which set up virtual `.ini` files. In this way, if we want, we can estimate `mymodel_par` by making it a sampled parameter, providing  a prior like for any other sampled parameter.  
 
-For this example, our modification is thought of introducing a new degree of freedom, and we have another parameter that relates to the initial conditions - let's say the fraction of effective dark energy at the start of the integration, `Omega_de_in`. Suppose we can compute it from a closure condition for the flat universe when CLASS is initializing, from given LCDM matter and radiation densities and `mymodel_par` (by a shooting method or backward integration after initialization of the relevant parameters, for example). It naturally sits in the background structure as well 
+For this example, let's suppose that our modification introduces a new degree of freedom, and we have another parameter that relates to the initial conditions - let's say the fraction of effective dark energy at the start of the integration, `Omega_de_in`. Suppose we can compute it from a closure condition for the flat universe when CLASS is initializing, from given LCDM matter and radiation densities and `mymodel_par` (e.g. by a shooting method or backward integration after initialization of the relevant parameters). It naturally sits in the background structure as well 
 ~~~ C
 struct background {
     [...]
@@ -147,7 +147,7 @@ struct background {
 };
 ~~~ 
 
-It would be nice to add `Omega_de_in` as a derived parameter to the sampling framework, to be able to see the distribution of this parameter directly from the output of the sampler. 
+It would be nice to add `Omega_de_in` as a derived parameter, for the sampling framework to be able to see its distribution from the output of the sampler.
 
 To do so, we repeat the declaration of the parameter from the background structure in the header file `python/cclassy.pxd`,
 
